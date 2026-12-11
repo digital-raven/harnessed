@@ -9,7 +9,6 @@
 in {
   imports = [
     ./keybindings.nix
-    ./monitors.nix
     ./plugins.nix
     ./window-behavior.nix
   ];

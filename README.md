@@ -44,7 +44,7 @@ harnessed.inputs.nixpkgs.follows = "nixpkgs";
   imports = [
     inputs.harnessed.nixosModules.hyprland
   ];
-  
+
   harnessed.hyprland.enable = true;
 }
 
@@ -54,11 +54,23 @@ harnessed.inputs.nixpkgs.follows = "nixpkgs";
   imports = [
     inputs.harnessed.homeModules.themes
   ];
-  
+
   # Choose one Raven theme at a time.
   #harnessed.themes.raven.nightfall.enable = true;
   harnessed.themes.raven.polaris.enable = true;
   #harnessed.themes.raven.stylix.enable = true;
+}
+
+# home-manager also handles monitors.
+{inputs, ...}: {
+  imports = [
+    inputs.harnessed.homeModules.hyprland.monitors
+  ];
+
+  harnessed.hyprland.monitors = [
+    "DP-6, 1920x1080@164.95500, 0x1080, 1" # Left
+    "HDMI-A-2, 3840x2160@119.88Hz, 1920x0, 1" # Right
+  ];
 }
 ```
 
@@ -97,8 +109,8 @@ Don't activate other desktop environments while using it.
 
 ## Dynamic Theming
 
-Dynamic theme switching should be a supported. Multiple themes may be
-enabled simultaneously without issue provided the themes don't conflict.
+Dynamic theme switching should be supported. Multiple themes may be
+enabled simultaneously without issue provided they don't conflict.
 
 Always read a theme's documentation before enabling it.
 

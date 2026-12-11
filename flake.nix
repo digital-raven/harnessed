@@ -27,14 +27,14 @@
   in {
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
 
-    # System-level desktop modules. Import 1 via
-    # eg. imports = [inputs.harnessed.nixosModules.hyprland];
     nixosModules = {
-      # Bare-minimum hyprland
-      hyprland = ./hyprland.nix;
+      hyprland = ./hyprland;
     };
 
     homeModules = {
+      hyprland = {
+        monitors = ./hyprland/home-manager/monitors.nix;
+      };
       themes = nixpkgs.lib.modules.importApply ./themes {
         inherit localFlake;
       };
