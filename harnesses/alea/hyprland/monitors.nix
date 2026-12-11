@@ -32,8 +32,7 @@ in {
     wayland.windowManager.hyprland = {
       settings = {
         monitor = [
-          "DP-6, 1920x1080@164.95500, 0x1080, 1" # Left.
-          "HDMI-A-2, 3840x2160@119.88Hz, 1920x0, 1" # Right.
+          ",preferred,auto,auto"
         ];
       };
     };
